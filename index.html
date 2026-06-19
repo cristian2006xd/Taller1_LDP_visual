@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concesionaria MotoCriss</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="pantalla-portada" class="portada">
+        <h1>Concesionaria MotoCriss</h1>
+        <p>Sistema de gestión de inventario de motos</p>
+        <button onclick="ingresar()" class="btn-ingresar">Ingresar al Sistema</button>
+    </div>
+
+    <div id="contenido-principal" class="oculto">
+        <nav class="navbar">
+            <button onclick="mostrarVista('registrar')">Registrar</button>
+            <button onclick="mostrarVista('buscar')">Buscar</button>
+            <button onclick="mostrarVista('actualizar')">Actualizar</button>
+            <button onclick="mostrarVista('eliminar')">Eliminar</button>
+            <button onclick="mostrarVista('listar')">Inventario</button>
+            <button onclick="mostrarVista('clientes')">Clientes</button>
+            <button onclick="mostrarVista('accesorios')">Accesorios</button>
+            <button onclick="mostrarVista('ventas')">Ventas</button>
+        </nav>
+
+        <div id="registrar" class="vista">
+    <section>
+        <h2>Sistema de Registro</h2>
+        <select id="tipo-registro" onchange="cambiarFormularioRegistro()">
+            <option value="moto">Moto</option>
+            <option value="cliente">Cliente</option>
+            <option value="accesorio">Accesorio</option>
+            <option value="venta">Venta</option>
+        </select>
+
+        <div id="form-moto" class="form-registro">
+            <input type="text" id="moto-modelo" placeholder="Modelo">
+            <select id="moto-marca"><option value="">Cargando marcas...</option></select>
+            <input type="text" id="moto-cilindrada" placeholder="Cilindrada">
+            <input type="number" id="moto-precio" placeholder="Precio">
+            <input type="number" id="moto-anio" placeholder="Año">
+            <button onclick="crearMoto()">Crear Moto</button>
+        </div>
+
+        <div id="form-cliente" class="form-registro oculto">
+            <input type="text" id="cli-nombre" placeholder="Nombre">
+            <input type="text" id="cli-apellido" placeholder="Apellido">
+            <input type="email" id="cli-email" placeholder="Email">
+            <button onclick="crearCliente()">Registrar Cliente</button>
+        </div>
+
+        <div id="form-accesorio" class="form-registro oculto">
+            <input type="text" id="acc-nombre" placeholder="Nombre Accesorio">
+            <input type="number" id="acc-precio" placeholder="Precio">
+            <input type="number" id="acc-stock" placeholder="Stock">
+            <button onclick="crearAccesorio()">Agregar Accesorio</button>
+        </div>
+
+        <div id="form-venta" class="form-registro oculto">
+            <input type="date" id="vta-fecha">
+            <input type="number" id="vta-precio" placeholder="Precio Final">
+            <select id="vta-cliente"><option value="">Seleccione Cliente</option></select>
+            <select id="vta-moto"><option value="">Seleccione Moto</option></select>
+            <button onclick="crearVenta()">Registrar Venta</button>
+        </div>
+    </section>
+</div>
+
+        <div id="buscar" class="vista oculto">
+            <section>
+                <h2>Buscar Registro</h2>
+                <select id="tipo-busqueda">
+                    <option value="motos">Moto</option>
+                    <option value="clientes">Cliente</option>
+                    <option value="accesorios">Accesorio</option>
+                    <option value="ventas">Venta</option>
+                </select>
+                <input type="number" id="search-id" placeholder="Ingrese ID">
+                <button onclick="buscarGeneral()">Buscar</button>
+                <div id="resultado-busqueda" style="margin-top: 15px;"></div>
+            </section>
+        </div>
+
+        <div id="actualizar" class="vista oculto">
+            <section>
+                <h2>Actualizar Registro</h2>
+                <select id="tipo-actualizar">
+                    <option value="motos">Moto</option>
+                    <option value="clientes">Cliente</option>
+                    <option value="accesorios">Accesorio</option>
+                </select>
+                <input type="number" id="upd-id" placeholder="ID a actualizar">
+                <button onclick="actualizarGeneral()">Cargar/Actualizar</button>
+            </section>
+        </div>
+
+        <div id="eliminar" class="vista oculto">
+            <section>
+                <h2>Eliminar Registro</h2>
+                <select id="tipo-eliminar">
+                    <option value="motos">Moto</option>
+                    <option value="clientes">Cliente</option>
+                    <option value="accesorios">Accesorio</option>
+                    <option value="ventas">Venta</option>
+                </select>
+                <input type="number" id="del-id" placeholder="ID a eliminar">
+                <button onclick="eliminarGeneral()">Eliminar</button>
+            </section>
+        </div>
+
+        <div id="listar" class="vista oculto">
+            <section>
+                <h2>Inventario General</h2>
+                <select id="tipo-listar" onchange="listarGeneral()">
+                    <option value="motos">Motos</option>
+                    <option value="clientes">Clientes</option>
+                    <option value="accesorios">Accesorios</option>
+                    <option value="ventas">Ventas</option>
+                </select>
+                <div id="lista-contenido" style="margin-top: 20px;"></div>
+            </section>
+        </div>
+
+        <div id="clientes" class="vista oculto">
+            <section>
+                <h2>Gestión de Clientes</h2>
+                <input type="text" id="cli-nombre" placeholder="Nombre">
+                <input type="text" id="cli-apellido" placeholder="Apellido">
+                <input type="email" id="cli-email" placeholder="Email">
+                <button onclick="crearCliente()">Registrar Cliente</button>
+                <div id="lista-clientes"></div>
+            </section>
+        </div>
+
+        <div id="accesorios" class="vista oculto">
+            <section>
+                <h2>Inventario Accesorios</h2>
+                <input type="text" id="acc-nombre" placeholder="Nombre Accesorio">
+                <input type="number" id="acc-precio" placeholder="Precio">
+                <input type="number" id="acc-stock" placeholder="Stock">
+                <button onclick="crearAccesorio()">Agregar Accesorio</button>
+                <div id="lista-accesorios"></div>
+            </section>
+        </div>
+
+        <div id="ventas" class="vista oculto">
+            <section>
+                <h2>Registro de Ventas</h2>
+                <input type="date" id="vta-fecha">
+                <input type="number" id="vta-precio" placeholder="Precio Final">
+                <select id="vta-cliente"><option value="">Seleccione Cliente</option></select>
+                <select id="vta-moto"><option value="">Seleccione Moto</option></select>
+                <button onclick="crearVenta()">Registrar Venta</button>
+                <div id="lista-ventas"></div>
+            </section>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 50px; padding: 20px; color: #7f8c8d;">
+        <p>&copy; 2026 Concesionaria MotoCriss - Gestión de Inventario</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
